@@ -1,8 +1,7 @@
 name: subscriptions
 
 on:
-  schedule:
-    - cron: "26 1,13 * * *"
+  # Scheduled via Cloudflare Workers.
   workflow_dispatch:
 
 permissions:

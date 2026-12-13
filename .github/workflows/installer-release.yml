@@ -1,8 +1,7 @@
 name: installer-release
 
 on:
-  schedule:
-    - cron: "23 3 1 * *"
+  # Scheduled via Cloudflare Workers.
   workflow_dispatch:
 
 permissions:
