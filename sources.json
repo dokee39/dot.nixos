@@ -3,19 +3,19 @@
     "type": "flatpak",
     "appId": "com.usebottles.bottles",
     "origin": "flathub",
-    "commit": "10bae78de6342810fcdcf50492dd2c2934c82710573bf59c2da0d82a63aeb0e7"
+    "commit": "87914a98ebd6e2e90bfcb358e714483a8d6cc91ec2a7def6654cb14bf053161f"
   },
   "qq": {
     "type": "flatpak",
     "appId": "com.qq.QQ",
     "origin": "flathub",
-    "commit": "981efa04e082cff84094a57ec8588609b7e5accb73becd2fa162632d68eaea29"
+    "commit": "6e1d9e5c0a817074edcc9cb4d2a9abf340541c92ad8266941bbf8728e5b20a84"
   },
   "wechat": {
     "type": "flatpak",
     "appId": "com.tencent.WeChat",
     "origin": "flathub",
-    "commit": "72e3598a698b4a06f45f3fd4cf633a1dbe639890275e187844ffb2ca91bd2244"
+    "commit": "0337cc11594c82bf4270dd0b2370d0141a4286fd89ad8bd8ec5251774ea52e90"
   },
   "mikan": {
     "type": "binary",
@@ -25,17 +25,17 @@
   },
   "clice": {
     "type": "binary",
-    "version": "v1.0.0",
-    "url": "https://github.com/clice-io/clice/releases/download/v1.0.0/clice-1.0.0.x86_64-unknown-linux-gnu.tar.gz",
-    "hash": "sha256-ndGBqsnIHK52slXpU9ohyeYD/FtAZEfrJsler2ftlpo="
+    "version": "v1.2.0",
+    "url": "https://github.com/clice-io/clice/releases/download/v1.2.0/clice-1.2.0.x86_64-unknown-linux-gnu.tar.gz",
+    "hash": "sha256-qFBmshYcu7JUuy7hyvRXtZUyjY9smZgbKaFISERQPD0="
   },
   "clice-nvim": {
     "type": "source",
-    "version": "v1.0.0",
+    "version": "v1.2.0",
     "owner": "clice-io",
     "repo": "clice",
-    "rev": "v1.0.0",
-    "hash": "sha256-z7BvAJp6C+8JyqoFcNZRPvFxatPMqDz9ajdpIBZZ8I0="
+    "rev": "v1.2.0",
+    "hash": "sha256-OBw0OdPAAOl+pHqwwHb+hnC3WeTUHfs4jB/K3zAUYdA="
   },
   "aegisub": {
     "type": "source",
