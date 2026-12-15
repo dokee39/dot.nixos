@@ -14,6 +14,8 @@
     showmode = false; # we are experienced, wo don't need the "-- INSERT --" mode hint
     cmdheight = 0;
     wrap = false;
+    breakindent = true;
+    breakindentopt = "list:-1";
     scrolloff = 5;
     sidescrolloff = 10;
 

@@ -26,6 +26,9 @@
         "@keyword" = { bold = true; };
         "@type.builtin" = { bold = false; };
         "@lsp.type.modifier.cpp" = { link = "@keyword"; "inherit" = false; };
+
+        RenderMarkdownCode = { bg = "surface"; };
+        RenderMarkdownCodeInline = { bg = "surface"; };
       };
     };
   };

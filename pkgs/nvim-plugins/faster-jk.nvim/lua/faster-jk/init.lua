@@ -87,7 +87,8 @@ function M.expr(key)
   state.last_time = now
 
   local step = get_step(state.streak)
-  return step == 1 and key or (tostring(step) .. key)
+  local motion = (vim.wo.wrap and (mode == "n" or mode == "v")) and ("g" .. key) or key
+  return step == 1 and motion or (tostring(step) .. motion)
 end
 
 return M

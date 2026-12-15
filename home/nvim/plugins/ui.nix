@@ -85,6 +85,7 @@ in
         '';
 
         settings = {
+          blocked.filetypes = mkRaw ''{ "markdown", include_defaults = true }'';
           mappings = {
             object_scope = "";
             object_scope_with_border = "";

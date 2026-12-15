@@ -136,7 +136,16 @@ in
       };
     }
     {
-      plugins.render-markdown.enable = true;
+      plugins.render-markdown = {
+        enable = true;
+        settings = {
+          sign.enabled = false;
+          heading.enabled = false;
+          bullet.enabled = false;
+          pipe_table.style = "normal";
+          anti_conceal.enabled = false;
+        };
+      };
       extraPackages = [ pkgs.python3Packages.pylatexenc ];
     }
     {
