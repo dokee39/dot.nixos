@@ -87,6 +87,7 @@ in {
       ts_ls.enable = true;
       cssls.enable = true;
       jsonls.enable = true;
+      tombi.enable = true;
 
       ruff.enable = true;
       basedpyright = {
@@ -104,8 +105,17 @@ in {
         };
       };
 
+      bashls.enable = true;
       wgsl_analyzer.enable = true;
       tinymist.enable = true;
+      rumdl = {
+        enable = true;
+        config.init_options = {
+          enableLinting = false;
+          enableLinkCompletions = false;
+          enableLinkNavigation = false;
+        };
+      };
     };
 
     keymaps = [

@@ -84,7 +84,7 @@ in {
                 end
               ''}
 
-              fzf.files({ cwd = cwd, hidden = true })
+              fzf.files({ cwd = cwd, hidden = false, no_ignore = true })
             end
           '';
           options.desc = desc;
@@ -114,11 +114,14 @@ in {
                 vim.cmd.normal({ "\27", bang = true })
               end
 
-              ${lib.optionalString trackedOnly ''
+              ${if trackedOnly then ''
                 local result = vim.system({ "git", "-C", cwd, "ls-files", "-z" }):wait()
                 if result.code == 0 then
                   opts.search_paths = vim.split(result.stdout, "\0", { trimempty = true })
                 end
+              '' else ''
+                opts.hidden = false
+                opts.no_ignore = true
               ''}
 
               require("fzf-lua").live_grep(opts)
