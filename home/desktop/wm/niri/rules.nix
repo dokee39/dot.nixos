@@ -60,6 +60,13 @@
         default-window-height = { proportion = 0.618; };
       }
 
+      # ── AAGL ──
+      {
+        match._props.app-id = "^moe.launcher.an-anime-game-launcher$";
+        open-floating = true;
+        opacity = 1.0;
+      }
+
       # ── Steam ──
       {
         match._props = {
