@@ -11,6 +11,9 @@ let
   wanxiangGram = pkgs.fetchurl {
     inherit (sources.wanxiang-gram) url hash;
   };
+  moegirlDict = pkgs.fetchurl {
+    inherit (sources.moegirl-dict) url hash;
+  };
 in
 {
   i18n.inputMethod = {
@@ -60,11 +63,15 @@ in
           };
         };
 
-        addons.classicui.globalSection = {
-          Font = "\"LXGW Bright 12\"";
-          MenuFont = "\"LXGW Bright 12\"";
-          TrayFont = "\"LXGW Bright Medium 12\"";
-          Theme = "rose-pine-moon";
+        addons = {
+          classicui.globalSection = {
+            Font = "\"LXGW Bright 12\"";
+            MenuFont = "\"LXGW Bright 12\"";
+            TrayFont = "\"LXGW Bright Medium 12\"";
+            Theme = "rose-pine-moon";
+          };
+
+          quickphrase.sections.TriggerKey."0" = "Control+semicolon";
         };
       };
     };
@@ -75,6 +82,50 @@ in
 
     # Keep outside rimeDataPkgs to avoid copying the model into fcitx5-rime.
     "fcitx5/rime/wanxiang-lts-zh-hans.gram".source = wanxiangGram;
+    "fcitx5/rime/moegirl.dict.yaml".source = moegirlDict;
+
+    # librime ignores nested import_tables.
+    "fcitx5/rime/rime_ice.extended.dict.yaml".text = ''
+      ---
+      name: rime_ice.extended
+      version: "1.0"
+      sort: by_weight
+      import_tables:
+        - cn_dicts/8105
+        - cn_dicts/base
+        - cn_dicts/ext
+        - cn_dicts/tencent
+        - cn_dicts/others
+        - moegirl
+      ...
+    '';
+
+    # Avoid hiding classicui when no candidates match.
+    "fcitx5/rime/lua/raw_fallback.lua".text = ''
+      local function raw_fallback(input, env)
+        local empty = true
+        for cand in input:iter() do
+          empty = false
+          yield(cand)
+        end
+        if not empty then
+          return
+        end
+
+        local ctx = env.engine.context
+        local seg = ctx.composition:back()
+        if not seg then
+          return
+        end
+
+        local text = ctx.input:sub(seg.start + 1, seg._end)
+        if #text > 0 then
+          yield(Candidate("raw", seg.start, seg._end, text, ""))
+        end
+      end
+
+      return raw_fallback
+    '';
 
     "fcitx5/rime/default.custom.yaml".text = ''
       patch:
@@ -93,6 +144,7 @@ in
 
     "fcitx5/rime/rime_ice.custom.yaml".text = ''
       patch:
+        translator/dictionary: rime_ice.extended
         grammar:
           language: wanxiang-lts-zh-hans
           collocation_max_length: 6
@@ -112,6 +164,7 @@ in
           - derive/en$/eng/
           - derive/ing$/in/
           - derive/in$/ing/
+        "engine/filters/@after last": "lua_filter@*raw_fallback"
     '';
   };
 
