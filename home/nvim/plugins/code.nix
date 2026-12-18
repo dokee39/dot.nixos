@@ -142,7 +142,7 @@ in
           sign.enabled = false;
           heading.enabled = false;
           bullet.enabled = false;
-          pipe_table.style = "normal";
+          pipe_table.preset = "round";
           anti_conceal.enabled = false;
         };
       };
