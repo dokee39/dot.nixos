@@ -28,9 +28,6 @@ inputs.nixpkgs.lib.nixosSystem {
             inherit inputs sources pkgs-stable;
             inherit (inputs) self;
           };
-          sharedModules = [
-            inputs.agenix.homeManagerModules.default
-          ];
           users.${config.terra.userName} = import ../home;
         };
       }

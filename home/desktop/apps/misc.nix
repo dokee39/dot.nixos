@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, osConfig, ... }:
 
 {
   programs.obsidian.enable = true;
@@ -6,6 +6,11 @@
   programs.anki = {
     enable = true;
     theme = "dark";
+    style = "native";
+    profiles."User 1".sync = {
+      username = "dokee.39@gmail.com";
+      keyFile = osConfig.age.secrets.anki-sync-key.path;
+    };
   };
 
   programs.obs-studio = {

@@ -9,6 +9,7 @@ in {
     ./base
     ./network
     ./desktop.nix
+    ./secrets.nix
     ./virtualisation.nix
     ./nix.nix
   ];
@@ -39,12 +40,6 @@ in {
       ];
       shell = pkgs.fish;
       openssh.authorizedKeys.keys = sshKeys.users;
-    };
-
-    age.secrets.brave-api-key = {
-      file = ../secrets/brave-api-key.age;
-      owner = cfg.userName;
-      mode = "0400";
     };
 
     time.timeZone = "Asia/Shanghai";
